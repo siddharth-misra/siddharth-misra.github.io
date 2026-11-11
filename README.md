@@ -29,14 +29,14 @@ Solution Architect
 
 ## Summary / Profile
 
-Engineering Leader and Coder with 13+ years of experience building scalable, cloud-native platforms across fintech, lending, healthcare, trade finance, and ed-tech domains. Currently building an AI-first engineering culture — shipping LLM-powered document extraction and agentic underwriting workflows in a loan origination platform. Hands-on leader in Java, Spring Boot, Microservices, and AWS, leading teams of 20+ engineers.
+Engineering Leader and Coder with nearly 14 years (since January 2013) of experience building scalable, cloud-native platforms across fintech, lending, healthcare, trade finance, and ed-tech domains. Currently building an AI-first engineering culture — shipping LLM-powered document extraction and agentic underwriting workflows in a loan origination platform. Hands-on leader in Java, Spring Boot, Microservices, and AWS, leading 6 teams with 30+ engineers.
 
 ### Hero Stats (shown on portfolio site)
 
 | Stat | Value |
 |---|---|
-| Years Experience | 13+ |
-| Engineers Managed | 20+ |
+| Years Experience | 14 (rounded from Jan 2013, auto-calculated) |
+| Engineers Managed | 30+ |
 | Major Projects | 7+ |
 | Organizations | 5 |
 | Startup Founded  | 1 |
@@ -52,7 +52,6 @@ Engineering Leader and Coder with 13+ years of experience building scalable, clo
 
 | Certified SAFe 6 Agilist | https://www.credly.com/badges/f276fc6d-7b1a-4e27-8855-94b87d6af2ec |
 
-| PMP Training Completed | |
 
 ---
 
@@ -82,7 +81,7 @@ Engineering Leader and Coder with 13+ years of experience building scalable, clo
 | **AI & Agentic** | AWS Bedrock, Agentic AI, RAG, MCP, LLM Integration, GitHub Copilot, Cursor AI, Claude Code |
 | **Tools** | IntelliJ, VS Code, Postman, JIRA, ServiceNow |
 
-### Skill Proficiency (used in one-page resume — dots out of 10)
+### Skill Proficiency (dots out of 10)
 
 | Skill | Proficiency (filled dots / 10) |
 |---|---|
@@ -118,7 +117,7 @@ End-to-end loan origination system for banks, NBFCs, and fintechs — covering t
 | Disbursement & Workflow | Workflow-orchestrated disbursement flows — fund transfer to customer account or third-party (dealer/seller), event-driven status tracking via Kafka |
 
 **Key Contributions:**
-- Leading a team of **20+ engineers** across frontend, backend, and platform — driving end-to-end delivery from architecture to production
+- Leading **6 teams** with **30+ engineers** across frontend, backend, and platform — driving end-to-end delivery from architecture to production
 - Delivered platform MVP rapidly — onboarded multiple client organizations in the first quarter of launch
 - Designed the microservices architecture — decomposing the loan lifecycle into independently deployable services with high-throughput processing
 - Established workflow orchestration for loan processing flows and configurable credit eligibility rules, significantly reducing manual intervention
@@ -276,30 +275,39 @@ Single-page portfolio built with vanilla HTML, CSS, and JavaScript. No framework
 |---|---|
 | `index.html` | Main portfolio page |
 | `style.css` | All styles — light/dark theme via CSS variables |
-| `script.js` | Scroll animations, mobile nav, theme toggle, contact form |
-| `Siddharth-Misra-Resume-ATS.html` | Two-page ATS-friendly resume (for printing to PDF as `Siddharth-Misra-Resume-A.pdf`) |
-| `Siddharth-Misra-Resume-OnePage.html` | One-page two-column visual resume (for printing to PDF as `Siddharth-Misra-Resume-OP.pdf`) |
-| `Siddharth-Misra-Resume-A.pdf` | ATS resume PDF (generated from ATS HTML) |
-| `Siddharth-Misra-Resume-OP.pdf` | One-page resume PDF (generated from OnePage HTML) |
+| `script.js` | Years of experience and the current role's duration computed from dates (`CAREER_START`, `data-since`), scroll animations, mobile nav, theme toggle, contact form |
+| `resume.md` | Master resume: all profiles (Engineering Manager, AI Cloud Architect, Solution Architect, Principal Engineer profiles) merged into one source, plus the Perfyo portfolio (perfyo.com) as a personal project |
+| `logos/` | Employer logos on the experience cards (Rahi and ZS from their own sites, Bajaj Finserv, Infosys and TCS from Wikimedia Commons, ClerisyHub from the clerisyhub repo), shown on a white tile so they read in dark mode |
+| `projects/` | Perfyo icons and the Perfyo AI / TrainX screenshots (copied from `perfyo-website/assets`; re-copy when they change there) |
 | `Siddharth-Misra.png` | Profile photo (PNG) |
 | `Siddharth-Misra.webp` | Profile photo (WebP, used for performance) |
+| `avatar-64.webp` | 64px nav avatar (the PNG is 478 KB; keep big images out of the nav) |
+| `aws.webp`, `safe.webp` | 64px certification badges (the PNGs are unused by the page now) |
 | `favicon-32.png` | Favicon 32x32 |
 | `favicon-192.png` | Favicon 192x192 (Android) |
 | `apple-touch-icon.png` | Apple touch icon |
 
 ### Portfolio Page Sections (in order)
 
-1. **Hero** — Name, title, current org (Rahi Platform Technologies), tagline, certifications with Credly links, location badge, CTA buttons, and key stats
-2. **About** — Bio paragraphs and core competencies grid with icons
-3. **Skills** — Technical skills table with tag chips (AI & Agentic tagged with accent style)
-4. **Experience** — Professional timeline with project labels, tech stacks, module grids, and bullet achievements
-5. **Education** — Degree cards for B.Tech and Intermediate
-6. **Awards & Recognition** — Award cards with icons
-7. **Contact** — Email, phone, GitHub, LinkedIn cards + contact message form (Formspree: `https://formspree.io/f/xbdpoqgp`)
+1. **Hero** — Name, title, current org (Rahi Platform Technologies), tagline, certifications with Credly links, location badge, CTA buttons (Experience, Contact, Tutorials, Perfyo projects at perfyo.com), and key stats
+2. **Skills** — One grid of skill cards, each a competency (icon, title, one-line description) with its tools as tags: AI & Agentic Engineering (full width, accent colour) first, then Architecture, Development, Cloud, Data, DevOps & Quality, Lending & Fintech Integrations, and Engineering Leadership (full width)
+3. **Experience** — Professional timeline with project labels, tech stacks, module grids, and bullet achievements
+4. **Personal Projects** — Perfyo intro card with a link to perfyo.com, two live-platform cards (screenshot, Live badge, features, stack) and seven desktop-app tiles linking to their perfyo.com pages
+5. **Certifications** — AWS and SAFe (Credly links)
+6. **Education** — Degree cards for B.Tech and Intermediate
+7. **Awards & Recognition** — Award cards with icons
+8. **Contact** — Email, phone, GitHub, LinkedIn cards + contact message form (Formspree: `https://formspree.io/f/xbdpoqgp`)
 
 ### Portfolio Features
 
-- Light/dark theme toggle (persisted via `localStorage`)
+- Performance: the hero photo is preloaded with high priority, every below-the-fold image is lazy-loaded with fixed width/height (no layout shift), and small images are WebP. First view is about 175 KB from this site (2026-11-11: LCP about 0.7 s locally, CLS 0)
+
+- "On this page" menu listing every section, each job and the project groups, with the current one highlighted while scrolling. At 1440px and wider it stays open on the right; narrower screens get an "On this page" button at the bottom right that opens it (closes on a link, Escape or a click outside). New sections need an entry in `.toc-list` in `index.html`
+
+- `index.html` links `style.css?v=…` and `script.js?v=…`; bump the date in both after changing either file so browsers fetch the new copy
+
+- No separate About section: the hero is the introduction; competencies and technical skills are one set of cards in Skills
+- Light theme by default (the system dark setting is ignored); the toggle switches to dark and the choice is kept in `localStorage`
 - Responsive mobile navigation with hamburger menu
 - Scroll-triggered fade-in animations
 - Visitor counter via GoatCounter analytics (`https://siddharth-misra.goatcounter.com/count`)
@@ -308,24 +316,9 @@ Single-page portfolio built with vanilla HTML, CSS, and JavaScript. No framework
 - SEO: Open Graph, Twitter Card, JSON-LD structured data
 - Microsoft Clarity analytics (tag: `w5fecopwru`)
 
-### Resume Formats
+### Resume
 
-**ATS Resume (`Siddharth-Misra-Resume-ATS.html`)**
-- Single-column, print-optimized, letter-size
-- Font: Inter, 9pt body
-- Color: #1b3a5c (navy) headers
-- Sections: Profile, Technical Skills (inline text), Professional Experience, Education, Certifications, Awards
-- Experience entries include: role + company + date header, description paragraph, bullet achievements
-- Page break before Bajaj Finserv entry
-
-**One-Page Resume (`Siddharth-Misra-Resume-OnePage.html`)**
-- Two-column layout: left sidebar (34%) + right main (66%)
-- Left sidebar: Name, Title, Contact (with SVG icons), Profile, Education, Certifications, Key Skills (dot proficiency bars), Awards
-- Right column: Professional Experience only (all 6 roles)
-- Compact style applied to Infosys, ClerisyHub, TCS entries (fewer bullets)
-- Font: Inter, 8.5pt body
-- Background: left sidebar #f0f2f5 (light grey), right column white
-- Decorative bottom gradient on sidebar
+`resume.md` is the single resume source. The resume PDF is regenerated from it by hand; the nav "Download resume" button in `index.html` still links `Siddharth-Misra-Resume-A.pdf`, which must be added back (or the link changed) after the PDF is recreated.
 
 ---
 
@@ -342,4 +335,4 @@ Single-page portfolio built with vanilla HTML, CSS, and JavaScript. No framework
 
 ---
 
-13+ years experience | 20+ engineers managed | 7 major projects | 5 organizations
+13+ years experience (auto-calculated from Jan 2013) | 30+ engineers managed | 7 major projects | 5 organizations

@@ -1,16 +1,35 @@
-// ===== Auto-calculate years of experience =====
-const CAREER_START_YEAR = 2013;
-const yearsExp = new Date().getFullYear() - CAREER_START_YEAR;
+// ===== Auto-calculate experience from dates =====
+// Months are counted inclusively (Jan 2013 to Nov 2026 = 13 yrs 11 mo), the way LinkedIn counts them.
+const CAREER_START = { year: 2013, month: 1 };
+
+function monthsSince(year, month) {
+    const now = new Date();
+    return (now.getFullYear() - year) * 12 + (now.getMonth() + 1 - month) + 1;
+}
+
+function formatDuration(totalMonths) {
+    const years = Math.floor(totalMonths / 12);
+    const months = totalMonths % 12;
+    const parts = [];
+    if (years > 0) parts.push(years + (years === 1 ? ' yr' : ' yrs'));
+    if (months > 0) parts.push(months + ' mo');
+    return parts.join(' ') || '1 mo';
+}
+
+// Rounded to the nearest year (13 yrs 11 mo shows as 14).
+const yearsExp = Math.round(monthsSince(CAREER_START.year, CAREER_START.month) / 12);
 
 document.querySelectorAll('.years-exp').forEach((el) => {
-    if (el.dataset.startYear) {
-        el.dataset.count = String(yearsExp);
-    }
+    el.dataset.count = String(yearsExp);
     el.textContent = String(yearsExp);
 });
 
+document.querySelectorAll('[data-since]').forEach((el) => {
+    const [year, month] = el.dataset.since.split('-').map(Number);
+    el.textContent = formatDuration(monthsSince(year, month));
+});
+
 const themeToggle = document.getElementById('themeToggle');
-const prefersDark = globalThis.matchMedia('(prefers-color-scheme: dark)');
 const prefersReducedMotion = globalThis.matchMedia('(prefers-reduced-motion: reduce)');
 const nav = document.getElementById('nav');
 const navToggle = document.getElementById('navToggle');
@@ -55,7 +74,8 @@ function setTheme(dark, persist = true) {
     }
 }
 
-setTheme(savedTheme ? savedTheme === 'dark' : prefersDark.matches, false);
+// Light is the default; dark only when the visitor picked it with the toggle.
+setTheme(savedTheme === 'dark', false);
 
 if (themeToggle) {
     themeToggle.addEventListener('click', () => {
@@ -63,14 +83,6 @@ if (themeToggle) {
         const nextDark = !isDark;
         savedTheme = nextDark ? 'dark' : 'light';
         setTheme(nextDark);
-    });
-}
-
-if (typeof prefersDark.addEventListener === 'function') {
-    prefersDark.addEventListener('change', (event) => {
-        if (!savedTheme) {
-            setTheme(event.matches, false);
-        }
     });
 }
 
@@ -381,3 +393,67 @@ if (toastClose) {
         form.querySelector('#contact-name').focus();
     });
 })();
+
+// ===== On this page (table of contents) =====
+const pageToc = document.getElementById('pageToc');
+const tocToggle = document.getElementById('tocToggle');
+const tocLinks = pageToc ? Array.from(pageToc.querySelectorAll('.toc-list a')) : [];
+const tocTargets = tocLinks
+    .map((link) => ({ link, target: document.getElementById(link.getAttribute('href').slice(1)) }))
+    .filter((entry) => entry.target);
+
+function setTocOpen(open) {
+    if (!pageToc || !tocToggle) {
+        return;
+    }
+    pageToc.classList.toggle('open', open);
+    tocToggle.setAttribute('aria-expanded', String(open));
+}
+
+if (tocToggle) {
+    tocToggle.addEventListener('click', (event) => {
+        event.stopPropagation();
+        setTocOpen(!pageToc.classList.contains('open'));
+    });
+    tocLinks.forEach((link) => link.addEventListener('click', () => setTocOpen(false)));
+    document.addEventListener('click', (event) => {
+        if (!pageToc.contains(event.target)) {
+            setTocOpen(false);
+        }
+    });
+    document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && pageToc.classList.contains('open')) {
+            setTocOpen(false);
+            tocToggle.focus();
+        }
+    });
+}
+
+function updateTocActive() {
+    if (tocTargets.length === 0) {
+        return;
+    }
+    const line = globalThis.scrollY + 140;
+    let current = tocTargets[0];
+    tocTargets.forEach((entry) => {
+        if (entry.target.getBoundingClientRect().top + globalThis.scrollY <= line) {
+            current = entry;
+        }
+    });
+    tocLinks.forEach((link) => link.classList.remove('active', 'active-parent'));
+    current.link.classList.add('active');
+    const parentItem = current.link.closest('ol')?.closest('li');
+    parentItem?.querySelector(':scope > a')?.classList.add('active-parent');
+}
+
+let tocTicking = false;
+globalThis.addEventListener('scroll', () => {
+    if (!tocTicking) {
+        tocTicking = true;
+        requestAnimationFrame(() => {
+            updateTocActive();
+            tocTicking = false;
+        });
+    }
+}, { passive: true });
+updateTocActive();
