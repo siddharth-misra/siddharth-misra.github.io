@@ -37,7 +37,8 @@
     --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
     --nav-height: 64px;
-    --max-width: 960px;
+    --max-width: 1440px;
+    --gutter: clamp(16px, 4vw, 48px);
 }
 
 /* ===== Dark Mode Variables ===== */
@@ -134,7 +135,7 @@ img { max-width: 100%; display: block; }
 .container {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 var(--gutter);
 }
 
 /* ===== Navigation ===== */
@@ -164,7 +165,7 @@ img { max-width: 100%; display: block; }
 .nav-inner {
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 0 24px;
+    padding: 0 var(--gutter);
     height: 100%;
     display: flex;
     align-items: center;
@@ -1849,7 +1850,7 @@ html.js .fade-up.visible {
     color: var(--text-primary);
     font-weight: 600;
 }
-@media (min-width: 1440px) {
+@media (min-width: 1960px) {
     .page-toc {
         top: calc(var(--nav-height) + 40px);
         bottom: auto;

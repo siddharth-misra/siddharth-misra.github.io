@@ -302,7 +302,7 @@ Single-page portfolio built with vanilla HTML, CSS, and JavaScript. No framework
 
 - Performance: the hero photo is preloaded with high priority, every below-the-fold image is lazy-loaded with fixed width/height (no layout shift), and small images are WebP. First view is about 175 KB from this site (2026-11-11: LCP about 0.7 s locally, CLS 0)
 
-- "On this page" menu listing every section, each job and the project groups, with the current one highlighted while scrolling. At 1440px and wider it stays open on the right; narrower screens get an "On this page" button at the bottom right that opens it (closes on a link, Escape or a click outside). New sections need an entry in `.toc-list` in `index.html`
+- "On this page" menu listing every section, each job and the project groups, with the current one highlighted while scrolling. At 1960px and wider (room beside the 1440px content column) it stays open on the right; narrower screens get an "On this page" button at the bottom right that opens it (closes on a link, Escape or a click outside). New sections need an entry in `.toc-list` in `index.html`
 
 - `index.html` links `style.css?v=…` and `script.js?v=…`; bump the date in both after changing either file so browsers fetch the new copy
 
