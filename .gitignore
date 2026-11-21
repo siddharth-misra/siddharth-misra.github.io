@@ -4,3 +4,11 @@ __pycache__/
 *.swo
 .env
 Siddharth-Misra-original.png
+
+.claude/*.graphify-bak
+
+# graphify: build output stays local (rebuild with `graphify update .`)
+graphify-out/
+
+# graphify wrote a hook-guard with this machine's absolute paths; keep it local
+.claude/settings.json
