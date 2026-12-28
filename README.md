@@ -313,7 +313,7 @@ Single-page portfolio built with vanilla HTML, CSS, and JavaScript. No framework
 - `index.html` links `style.css?v=…` and `script.js?v=…`; bump the date in both after changing either file so browsers fetch the new copy
 
 - No separate About section: the hero is the introduction; competencies and technical skills are one set of cards in Skills
-- Light theme by default (the system dark setting is ignored); the toggle switches to dark and the choice is kept in `localStorage`
+- Light theme by default (the system dark setting is ignored); the toggle switches to dark for the current page view only, so every visit starts in light
 - Responsive mobile navigation with hamburger menu
 - Animations move only `transform` and `opacity`: a short hero entrance (name and photo are never hidden, which keeps the largest paint early), staggered card reveals (`.fade-up`), a reading-progress line under the nav and a career line that fills while scrolling (both CSS scroll timelines; browsers without them show the plain page), and a circular theme change (View Transitions). All are off under `prefers-reduced-motion`
 - Visitor counter via GoatCounter analytics (`https://siddharth-misra.goatcounter.com/count`)

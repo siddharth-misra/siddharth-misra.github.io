@@ -271,11 +271,7 @@
 }
     </script>
     <script>
-        // Before the first paint: a saved dark theme must not flash light.
         document.documentElement.classList.add('js');
-        try {
-            if (localStorage.getItem('theme') === 'dark') document.documentElement.dataset.theme = 'dark';
-        } catch { /* storage blocked: stay light */ }
     </script>
     <link rel="preload" as="image" href="hero-440.webp" imagesrcset="hero-220.webp 220w, hero-440.webp 440w" imagesizes="(max-width: 480px) min(168px, 56vw), clamp(148px, 22vw, 208px)" type="image/webp" fetchpriority="high">
     <link rel="preload" as="font" href="fonts/inter.woff2" type="font/woff2" crossorigin>
@@ -1408,7 +1404,7 @@
         </div>
     </footer>
 
-    <script src="script.js?v=2026-12-28a"></script>
+    <script src="script.js?v=2026-12-28c"></script>
     <script data-goatcounter="https://siddharth-misra.goatcounter.com/count"
         async src="https://gc.zgo.at/count.js"></script>
     <script>

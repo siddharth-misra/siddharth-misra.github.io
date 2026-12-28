@@ -39,14 +39,6 @@ const fadeElements = document.querySelectorAll('.fade-up');
 const counters = document.querySelectorAll('.stat-number');
 const statsSection = document.querySelector('.hero-stats');
 
-let savedTheme = null;
-
-try {
-    savedTheme = localStorage.getItem('theme');
-} catch (error) {
-    savedTheme = null;
-}
-
 function updateThemeToggleState(dark) {
     if (!themeToggle) {
         return;
@@ -58,23 +50,13 @@ function updateThemeToggleState(dark) {
     themeToggle.setAttribute('aria-pressed', String(dark));
 }
 
-function setTheme(dark, persist = true) {
+function setTheme(dark) {
     document.documentElement.setAttribute('data-theme', dark ? 'dark' : 'light');
     updateThemeToggleState(dark);
-
-    if (!persist) {
-        return;
-    }
-
-    try {
-        localStorage.setItem('theme', dark ? 'dark' : 'light');
-    } catch (error) {
-        // Ignore storage failures and keep the in-memory theme.
-    }
 }
 
-// Light is the default; dark only when the visitor picked it with the toggle.
-setTheme(savedTheme === 'dark', false);
+// Every visit starts in light mode; the toggle lasts until the page is closed or reloaded.
+setTheme(false);
 
 if (themeToggle) {
     themeToggle.addEventListener('click', async () => {
