@@ -26,7 +26,7 @@ AI-first engineering leader and AWS Certified Solutions Architect with nearly 14
 - Optimised agile processes to improve delivery velocity.
 - Delivered 7+ major projects across regulated and high-throughput domains
 - Founded and led a startup, owning product strategy through execution
-- Currently also working on a parallel personal project for learning challenging my self to find best solutions to every day technical issues
+- Build and ship Perfyo, a personal portfolio of AI products, to solve everyday technical problems
 
 ---
 
