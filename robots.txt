@@ -1,0 +1,5 @@
+# Search engines and AI assistants may read everything on this site.
+User-agent: *
+Allow: /
+
+Sitemap: https://siddharth-misra.github.io/sitemap.xml

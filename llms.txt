@@ -1,0 +1,33 @@
+# Siddharth Misra
+
+> Engineering Manager in Pune, India with 14 years in Java, AWS and microservices. Leads 6 teams at Rahi and builds agentic AI platforms and MCP servers.
+
+Siddharth Misra is an Engineering Manager at Rahi Platform Technologies (since November 2025), leading 6 teams with 30+ engineers on a cloud-native loan origination platform, and the builder of its agentic AI platform on AWS Bedrock. Earlier: ZS Associates, Bajaj Finserv, Infosys, ClerisyHub (founder) and TCS.
+
+- Open to: Engineering Manager, Solution Architect, Principal / Senior Staff Engineer, AI Architect
+- Certifications: AWS Certified Solutions Architect, Certified SAFe 6 Agilist
+- Domains: lending, fintech, healthcare SaaS, trade finance, ed-tech
+
+## Profile
+
+- [Full resume](https://siddharth-misra.github.io/resume.md): experience, skills, projects, certifications and education in Markdown
+- [Portfolio](https://siddharth-misra.github.io/): the same profile as a web page
+- [LinkedIn](https://linkedin.com/in/siddharthmisra9)
+- [GitHub](https://github.com/siddharth-misra)
+
+## Products built solo (Perfyo)
+
+- [Perfyo AI](https://ai.perfyo.com): A web console for building and running AI agents, with a trace and cost for every run.
+- [TrainX](https://trainx.perfyo.com): An AI learning app that turns any subject into a personal roadmap and teaches it.
+- [SDLC Console](https://perfyo.com/apps/sdlc/): Runs each change to a git repo as a tracked change request in three gated Claude Code steps.
+- [AI Teams](https://perfyo.com/apps/ai-teams/): A team of role agents (PM, Architect, Developer, Reviewer, QA, DevOps) led by an Orchestrator.
+- [AI Workspace](https://perfyo.com/apps/ai-workspace/): Claude Code, Codex, Copilot CLI and Antigravity in embedded terminals, grouped by project.
+- [Sandbox Console](https://perfyo.com/apps/sandbox-console/): Runs a remote sandbox VM and LXD host through named, safety-checked SSH actions.
+- [Service Manager for Mac](https://perfyo.com/apps/service-manager/): Finds and controls Homebrew services, Launch Agents and Launch Daemons.
+- [Smart Notepad](https://perfyo.com/apps/smart-notepad/): Native Mac editor with highlighting for ~40 languages, autosave and opt-in AI.
+- [SemaType](https://perfyo.com/apps/sematype/): Hold a key and speak Hindi, English or Hinglish: on-device dictation into any Mac app.
+- [Jarvis](https://perfyo.com/apps/jarvis/): Menu-bar voice assistant: say “Jarvis” and talk with a Perfyo AI agent.
+
+## Optional
+
+- [Tutorials](https://siddharth-misra.github.io/tutorials/): system design, agentic AI, AWS, DSA and coding patterns

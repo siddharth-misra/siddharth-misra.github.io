@@ -1,0 +1,11 @@
+# GitHub Pages turns every .md file into a web page. Keep the repo's own docs out of the site and
+# give the resume page (resume.html, made from resume.md) a proper title for search results.
+title: Siddharth Misra
+url: https://siddharth-misra.github.io
+baseurl: ""
+exclude: [CLAUDE.md, README.md, graphify-out]
+defaults:
+  - scope: { path: resume.md }
+    values:
+      title: Resume
+      description: Resume of Siddharth Misra, Engineering Manager in Pune, India. Experience, skills, projects, certifications and education.

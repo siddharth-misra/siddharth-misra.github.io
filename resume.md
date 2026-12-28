@@ -1,14 +1,14 @@
 # Siddharth Misra
 
-**Engineering Manager | AI Architect | Solution Architect | Principal / Senior Staff Engineer**
+**Engineering Manager · AI Architect · Solution Architect · Principal / Senior Staff Engineer**
 
 Pune, Maharashtra, India  
 Email: siddharth.misra@live.com  
 Phone: +91-8687497887  
-LinkedIn: https://linkedin.com/in/siddharthmisra9  
-GitHub: https://github.com/siddharth-misra  
-Tutorials: https://github.com/siddharth-misra/tutorials  
-Portfolio: https://perfyo.com
+LinkedIn: <https://linkedin.com/in/siddharthmisra9>  
+GitHub: <https://github.com/siddharth-misra>  
+Tutorials: <https://github.com/siddharth-misra/tutorials>  
+Portfolio: <https://perfyo.com>
 
 ---
 
@@ -27,6 +27,7 @@ AI-first engineering leader and AWS Certified Solutions Architect with nearly 14
 - Delivered 7+ major projects across regulated and high-throughput domains
 - Founded and led a startup, owning product strategy through execution
 - Currently also working on a parallel personal project for learning challenging my self to find best solutions to every day technical issues
+
 ---
 
 ## Core Competencies
@@ -35,8 +36,6 @@ AI-first engineering leader and AWS Certified Solutions Architect with nearly 14
 - AI-first engineering: agentic AI, LLM integration, RAG, MCP
 - Backend and platform architecture for cloud-native systems
 - Distributed System, Microservices, event-driven architectures. 
-- 
-- 
 - Enterprise integrations, third-party APIs, and middleware patterns
 - High-throughput, regulated-system design with auditability and reliability
 - Domain modeling for lending, payments, healthcare SaaS, banking, and trade finance
@@ -65,7 +64,7 @@ AI-first engineering leader and AWS Certified Solutions Architect with nearly 14
 ## Professional Experience
 
 ### Engineering Manager | Rahi Platform Technologies
-**Nov 2025 - Present (1 year 1 month) | Pune, India**
+**Nov 2025 - Present (1 year 1 month) · Pune, India**
 
 **Platform:** Loan Origination Platform (LOP)  
 Cloud-native loan origination platform for banks, NBFCs, and fintechs covering the full lifecycle: customer application and onboarding, KYC, underwriting, decisioning, agreement and e-sign, and disbursal.
@@ -102,7 +101,7 @@ Cloud-native loan origination platform for banks, NBFCs, and fintechs covering t
 ---
 
 ### Senior Lead, Engineering | ZS Associates
-**Oct 2021 - Nov 2025 (4 years 2 months) | Pune, India**
+**Oct 2021 - Nov 2025 (4 years 2 months) · Pune, India**
 
 **Platform:** ZAIDYN IC Ops (ZICO) - Healthcare SaaS  
 Cloud-based SaaS platform automating incentive compensation for global pharmaceutical sales teams.
@@ -125,7 +124,7 @@ Cloud-based SaaS platform automating incentive compensation for global pharmaceu
 ---
 
 ### Technical Lead | Finserv MARKETS (Bajaj Finserv Direct Ltd.)
-**Jan 2020 - Oct 2021 (1 year 10 months) | Pune, India**
+**Jan 2020 - Oct 2021 (1 year 10 months) · Pune, India**
 
 **Platform:** Payments, Rewards, and Compliance Platform  
 High-throughput fintech platform spanning bill payments, UPI, payment gateways, rewards, compliance flows, and event-driven webhook delivery.
@@ -144,7 +143,7 @@ High-throughput fintech platform spanning bill payments, UPI, payment gateways, 
 ---
 
 ### Technology Analyst | Infosys
-**Aug 2018 - Jan 2020 (1 year 6 months) | Pune, India**
+**Aug 2018 - Jan 2020 (1 year 6 months) · Pune, India**
 
 **Project:** TRIMS - Trade Record Information Management System  
 Enterprise trade finance platform managing the lifecycle of trade instruments from registration through settlement and liquidation for global banking clients.
@@ -162,7 +161,7 @@ Enterprise trade finance platform managing the lifecycle of trade instruments fr
 ---
 
 ### Founder and Technology Lead | ClerisyHub (Startup)
-**Apr 2017 - Aug 2018 (1 year 5 months) | Lucknow, India**
+**Apr 2017 - Aug 2018 (1 year 5 months) · Lucknow, India**
 
 **Platform:** Unified Educational Management Platform  
 Multi-platform ed-tech product connecting institutes, students, and parents, covering institute operations, parent communication, attendance, homework, fee management, announcements, and exam results.
@@ -179,7 +178,7 @@ Multi-platform ed-tech product connecting institutes, students, and parents, cov
 ---
 
 ### System Engineer | Tata Consultancy Services (TCS)
-**Jan 2013 - Apr 2017 (4 years 4 months) | Chennai, Gurgaon, Lucknow**
+**Jan 2013 - Apr 2017 (4 years 4 months) · Chennai, Gurgaon, Lucknow**
 
 **Project 1:** G2C - Global Common V2.0 and V3.0 (Citibank)  
 Citibank initiative to consolidate country-specific banking applications into a unified global codebase.  
@@ -201,9 +200,9 @@ Automated testing framework supporting concurrent testing alongside active devel
 ## Personal Projects
 
 ### Perfyo - AI Products Portfolio (Side Project)
-**Website:** https://perfyo.com
+**Website:** <https://perfyo.com>
 
-Personal product portfolio, designed, built, and shipped solo: two live AI web platforms plus seven desktop apps for AI-assisted software delivery and developer productivity.
+Personal product portfolio, designed, built, and shipped solo: two live AI web platforms plus eight desktop apps for AI-assisted software delivery and developer productivity.
 
 **Live Web Platforms**
 
@@ -220,14 +219,15 @@ Personal product portfolio, designed, built, and shipped solo: two live AI web p
 - **Sandbox Console:** manages a remote sandbox VM and its LXD host through named, safety-checked actions over SSH with secrets masked in the output (Electron)
 - **Service Manager for Mac:** finds and controls background services on macOS: Homebrew services, Launch Agents, and Launch Daemons (SwiftUI)
 - **Smart Notepad:** native Mac text editor with syntax highlighting for about 40 languages, continuous autosave, and opt-in AI (SwiftUI, AppKit)
+- **SemaType:** hold-to-talk dictation that types Hindi, English, and mixed Hinglish into any Mac app, with speech recognized on the device by Whisper and optional voice matching to skip other speakers (SwiftUI, whisper.cpp, sherpa-onnx)
 - **Jarvis:** menu-bar voice assistant that holds spoken conversations with a Perfyo AI agent (SwiftUI)
 
 ---
 
 ## Certifications
 
-- AWS Certified Solutions Architect - https://www.credly.com/badges/0fa12d67-9d01-4b40-9cd2-b124b5f8e7a7
-- Certified SAFe 6 Agilist - https://www.credly.com/badges/f276fc6d-7b1a-4e27-8855-94b87d6af2ec
+- AWS Certified Solutions Architect - <https://www.credly.com/badges/0fa12d67-9d01-4b40-9cd2-b124b5f8e7a7>
+- Certified SAFe 6 Agilist - <https://www.credly.com/badges/f276fc6d-7b1a-4e27-8855-94b87d6af2ec>
 
 ---
 
@@ -235,7 +235,7 @@ Personal product portfolio, designed, built, and shipped solo: two live AI web p
 
 **B.Tech, Computer Science and Engineering**  
 Bharat Institute of Technology, Meerut (Uttar Pradesh Technical University)  
-2008 - 2012 | 72.38%
+2008 - 2012 · 72.38%
 
 **Intermediate, PCM with Computer Science**  
 St. Fidelis College (I.S.C. Board)  

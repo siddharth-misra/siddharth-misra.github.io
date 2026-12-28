@@ -279,10 +279,16 @@ Single-page portfolio built with vanilla HTML, CSS, and JavaScript. No framework
 | `resume.md` | Master resume: all profiles (Engineering Manager, AI Cloud Architect, Solution Architect, Principal Engineer profiles) merged into one source, plus the Perfyo portfolio (perfyo.com) as a personal project |
 | `logos/` | Employer logos on the experience cards (Rahi and ZS from their own sites, Bajaj Finserv, Infosys and TCS from Wikimedia Commons, ClerisyHub from the clerisyhub repo), shown on a white tile so they read in dark mode |
 | `projects/` | Perfyo icons and the Perfyo AI / TrainX screenshots (copied from `perfyo-website/assets`; re-copy when they change there) |
-| `Siddharth-Misra.png` | Profile photo (PNG) |
-| `Siddharth-Misra.webp` | Profile photo (WebP, used for performance) |
+| `hero-220.webp`, `hero-440.webp` | Square hero photo at 1x and 2x, cut from `Siddharth-Misra.png` (`cwebp -q 80 -crop 0 18 480 480 -resize 440 440`); regenerate both when the photo changes |
+| `Siddharth-Misra.png` | Profile photo (PNG): fallback and social-share image |
+| `Siddharth-Misra.webp` | Full-size WebP photo (unused by the page now) |
+| `fonts/` | Self-hosted Inter (400–800) and JetBrains Mono (400–500), subset to Latin, with their OFL licences. A character outside the subset (for example ₹ in monospace, or an arrow) falls back to a system font |
 | `avatar-64.webp` | 64px nav avatar (the PNG is 478 KB; keep big images out of the nav) |
 | `aws.webp`, `safe.webp` | 64px certification badges (the PNGs are unused by the page now) |
+| `robots.txt`, `sitemap.xml` | Let every search engine and AI bot in, and list the pages. Update `<lastmod>` when the content changes |
+| `llms.txt` | Short profile for AI assistants, linking to `resume.md`. Keep it in step with the page |
+| `og-image.jpg` | 1200x630 social-share card |
+| `_config.yml` | GitHub Pages settings: keeps `CLAUDE.md` and `README.md` off the site and titles the resume page |
 | `favicon-32.png` | Favicon 32x32 |
 | `favicon-192.png` | Favicon 192x192 (Android) |
 | `apple-touch-icon.png` | Apple touch icon |
@@ -292,7 +298,7 @@ Single-page portfolio built with vanilla HTML, CSS, and JavaScript. No framework
 1. **Hero** — Name, title, current org (Rahi Platform Technologies), tagline, certifications with Credly links, location badge, CTA buttons (Experience, Contact, Tutorials, Perfyo projects at perfyo.com), and key stats
 2. **Skills** — One grid of skill cards, each a competency (icon, title, one-line description) with its tools as tags: AI & Agentic Engineering (full width, accent colour) first, then Architecture, Development, Cloud, Data, DevOps & Quality, Lending & Fintech Integrations, and Engineering Leadership (full width)
 3. **Experience** — Professional timeline with project labels, tech stacks, module grids, and bullet achievements
-4. **Personal Projects** — Perfyo intro card with a link to perfyo.com, two live-platform cards (screenshot, Live badge, features, stack) and seven desktop-app tiles linking to their perfyo.com pages
+4. **Personal Projects** — Perfyo intro card with a link to perfyo.com, two live-platform cards (screenshot, Live badge, features, stack) and eight desktop-app tiles linking to their perfyo.com pages
 5. **Certifications** — AWS and SAFe (Credly links)
 6. **Education** — Degree cards for B.Tech and Intermediate
 7. **Awards & Recognition** — Award cards with icons
@@ -300,7 +306,7 @@ Single-page portfolio built with vanilla HTML, CSS, and JavaScript. No framework
 
 ### Portfolio Features
 
-- Performance: the hero photo is preloaded with high priority, every below-the-fold image is lazy-loaded with fixed width/height (no layout shift), and small images are WebP. First view is about 175 KB from this site (2026-11-11: LCP about 0.7 s locally, CLS 0)
+- Performance: fonts are self-hosted and Inter is preloaded, so nothing from another site blocks the first paint; the hero photo is preloaded at the size the screen needs; every below-the-fold image is lazy-loaded with fixed width/height (no layout shift); Clarity loads 1.5 s after the page and the visitor count only near the footer. Lighthouse mobile, median of 3 local runs with gzip (2026-12-28): score 93 → 100, first paint 2.5 s → 1.1 s, largest paint 2.7 s → 1.8 s, 193 KB → 130 KB, CLS 0
 
 - "On this page" menu listing every section, each job and the project groups, with the current one highlighted while scrolling. At 1960px and wider (room beside the 1440px content column) it stays open on the right; narrower screens get an "On this page" button at the bottom right that opens it (closes on a link, Escape or a click outside). New sections need an entry in `.toc-list` in `index.html`
 
@@ -309,16 +315,16 @@ Single-page portfolio built with vanilla HTML, CSS, and JavaScript. No framework
 - No separate About section: the hero is the introduction; competencies and technical skills are one set of cards in Skills
 - Light theme by default (the system dark setting is ignored); the toggle switches to dark and the choice is kept in `localStorage`
 - Responsive mobile navigation with hamburger menu
-- Scroll-triggered fade-in animations
+- Animations move only `transform` and `opacity`: a short hero entrance (name and photo are never hidden, which keeps the largest paint early), staggered card reveals (`.fade-up`), a reading-progress line under the nav and a career line that fills while scrolling (both CSS scroll timelines; browsers without them show the plain page), and a circular theme change (View Transitions). All are off under `prefers-reduced-motion`
 - Visitor counter via GoatCounter analytics (`https://siddharth-misra.goatcounter.com/count`)
 - Contact form with client-side validation, Formspree submission, and toast notification
 - Alternating section backgrounds for visual separation
-- SEO: Open Graph, Twitter Card, JSON-LD structured data
+- SEO: title under 60 characters, description under 160, Open Graph and Twitter Card with a 1200x630 image, and one JSON-LD graph (WebSite, ProfilePage, Person, and a SoftwareApplication for each product). When a product, job or award changes, update the JSON-LD and `llms.txt` too, and set `dateModified`
 - Microsoft Clarity analytics (tag: `w5fecopwru`)
 
 ### Resume
 
-`resume.md` is the single resume source. The resume PDF is regenerated from it by hand; the nav "Download resume" button in `index.html` still links `Siddharth-Misra-Resume-A.pdf`, which must be added back (or the link changed) after the PDF is recreated.
+`resume.md` is the single resume source. GitHub Pages also turns it into `resume.html`, which the nav resume button opens (that page exists only on the live site, not on a local server). In `resume.md`, avoid ` | ` outside headings (it renders as a table) and leave a blank line before `---`. PDFs are made from it by hand and are not in the repo.
 
 ---
 
@@ -327,7 +333,7 @@ Single-page portfolio built with vanilla HTML, CSS, and JavaScript. No framework
 | Property | Value |
 |---|---|
 | Canonical URL | https://siddharth-misra.github.io/ |
-| OG Image | https://siddharth-misra.github.io/Siddharth-Misra.png |
+| OG Image | https://siddharth-misra.github.io/og-image.jpg |
 | GoatCounter | https://siddharth-misra.goatcounter.com/count |
 | Microsoft Clarity tag | w5fecopwru |
 | Formspree endpoint | https://formspree.io/f/xbdpoqgp |
@@ -335,4 +341,4 @@ Single-page portfolio built with vanilla HTML, CSS, and JavaScript. No framework
 
 ---
 
-13+ years experience (auto-calculated from Jan 2013) | 30+ engineers managed | 7 major projects | 5 organizations
+14 years experience (auto-calculated from Jan 2013) | 30+ engineers managed | 7 major projects | 5 organizations

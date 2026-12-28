@@ -1,3 +1,17 @@
+/* ===== Fonts (self-hosted, Latin subset) ===== */
+@font-face {
+    font-family: 'Inter';
+    src: url('fonts/inter.woff2') format('woff2');
+    font-weight: 400 800;
+    font-display: swap;
+}
+@font-face {
+    font-family: 'JetBrains Mono';
+    src: url('fonts/jetbrains-mono.woff2') format('woff2');
+    font-weight: 400 500;
+    font-display: swap;
+}
+
 /* ===== CSS Variables & Reset ===== */
 :root {
     --bg-primary: #ffffff;
@@ -6,7 +20,7 @@
     --bg-card-hover: #f4f6f9;
     --text-primary: #1a1a2e;
     --text-secondary: #4a4a68;
-    --text-muted: #8888a0;
+    --text-muted: #66667f;
     --accent: #2563eb;
     --accent-light: #3b82f6;
     --accent-dark: #1d4ed8;
@@ -14,7 +28,7 @@
     --accent-border: #bfdbfe;
     --accent-2: #0891b2;
     --accent-2-bg: #ecfeff;
-    --green: #059669;
+    --green: #047857;
     --green-bg: #ecfdf5;
     --amber: #d97706;
     --amber-bg: #fffbeb;
@@ -34,6 +48,10 @@
     --shadow: 0 4px 16px rgba(0,0,0,0.06);
     --shadow-lg: 0 8px 32px rgba(0,0,0,0.08);
     --transition: 0.25s ease;
+    /* Only the properties hover states change: "all" makes the browser check every one */
+    --transition-hover: color 0.25s ease, background-color 0.25s ease, border-color 0.25s ease,
+        box-shadow 0.25s ease, transform 0.25s ease, opacity 0.25s ease;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --font: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
     --font-mono: 'JetBrains Mono', 'Fira Code', monospace;
     --nav-height: 64px;
@@ -49,7 +67,7 @@
     --bg-card-hover: #1f2840;
     --text-primary: #e8eaf6;
     --text-secondary: #9ba3c0;
-    --text-muted: #5a6380;
+    --text-muted: #8f98b5;
     --accent: #60a5fa;
     --accent-light: #93c5fd;
     --accent-dark: #3b82f6;
@@ -209,7 +227,7 @@ img { max-width: 100%; display: block; }
     height: 2px;
     background: var(--text-primary);
     border-radius: 2px;
-    transition: var(--transition);
+    transition: var(--transition-hover);
 }
 
 .nav-toggle.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
@@ -296,7 +314,7 @@ img { max-width: 100%; display: block; }
     font-weight: 500;
     padding: 6px 14px;
     border-radius: var(--radius-sm);
-    transition: var(--transition);
+    transition: var(--transition-hover);
 }
 
 .nav-links a:hover,
@@ -340,21 +358,6 @@ img { max-width: 100%; display: block; }
     align-items: center;
     gap: 12px;
     margin-bottom: 28px;
-}
-
-.otw-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    padding: 3px 10px 3px 8px;
-    background: var(--green-bg);
-    border: 1px solid var(--cert-border);
-    border-radius: 999px;
-    font-size: 0.7rem;
-    font-weight: 500;
-    color: var(--green);
-    letter-spacing: 0.03em;
-    text-transform: uppercase;
 }
 
 .hero-photo-wrap {
@@ -520,30 +523,6 @@ a.cert-badge:hover {
     opacity: 0.75;
 }
 
-.cert-badge--location {
-    background: var(--accent-bg);
-    border-color: var(--accent-border);
-    color: var(--accent);
-}
-
-.cert-badge--location svg {
-    color: var(--accent);
-}
-
-.open-to-work-dot {
-    width: 6px;
-    height: 6px;
-    background: var(--green);
-    border-radius: 50%;
-    flex-shrink: 0;
-    animation: otw-pulse 2s ease-in-out infinite;
-}
-
-@keyframes otw-pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.45; transform: scale(0.75); }
-}
-
 .hero-actions {
     display: flex;
     gap: 10px;
@@ -562,7 +541,7 @@ a.cert-badge:hover {
     line-height: 1;
     border-radius: var(--radius-sm);
     cursor: pointer;
-    transition: var(--transition);
+    transition: var(--transition-hover);
     border: 1px solid transparent;
     font-family: var(--font);
     white-space: nowrap;
@@ -624,9 +603,10 @@ a.cert-badge:hover {
     font-weight: 800;
     color: var(--accent);
     line-height: 1;
+    font-variant-numeric: tabular-nums;
 }
 
-.stat-plus, .stat-unit {
+.stat-plus {
     font-size: 1.25rem;
     font-weight: 700;
     color: var(--accent);
@@ -799,7 +779,7 @@ a.cert-badge:hover {
     height: 7px;
     border-radius: 50%;
     background: var(--green);
-    animation: pulse-dot 2s ease-in-out infinite;
+    animation: pulse-dot 2s ease-in-out 6;
     flex-shrink: 0;
 }
 
@@ -874,7 +854,7 @@ a.cert-badge:hover {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 28px;
-    transition: var(--transition);
+    transition: var(--transition-hover);
 }
 
 .timeline-content:hover {
@@ -1043,7 +1023,7 @@ a.cert-badge:hover {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     padding: 28px;
-    transition: var(--transition);
+    transition: var(--transition-hover);
 }
 
 .edu-card:hover {
@@ -1089,11 +1069,6 @@ a.cert-badge:hover {
     font-family: var(--font-mono);
 }
 
-.edu-score {
-    color: var(--green);
-    font-weight: 600;
-}
-
 /* ===== Awards ===== */
 .awards-grid {
     display: grid;
@@ -1109,7 +1084,7 @@ a.cert-badge:hover {
     background: var(--bg-card);
     border: 1px solid var(--border);
     border-radius: var(--radius);
-    transition: var(--transition);
+    transition: var(--transition-hover);
 }
 
 .award-card:hover {
@@ -1134,7 +1109,7 @@ a.cert-badge:hover {
     height: 20px;
 }
 
-.award-card h4 {
+.award-card h3 {
     font-size: 0.88rem;
     font-weight: 600;
     margin-bottom: 1px;
@@ -1173,7 +1148,7 @@ a.cert-badge:hover {
     border: 1px solid var(--border);
     border-radius: var(--radius);
     color: var(--text-primary);
-    transition: var(--transition);
+    transition: var(--transition-hover);
     font-size: 0.85rem;
     font-weight: 500;
 }
@@ -1194,15 +1169,6 @@ a.cert-badge:hover {
     flex-shrink: 0;
     width: 20px;
     height: 20px;
-}
-
-.contact-location {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    color: var(--text-muted);
-    font-size: 0.85rem;
 }
 
 .contact-location svg {
@@ -1609,29 +1575,102 @@ a.cert-badge:hover {
 }
 
 /* ===== Animations ===== */
-.animate-in {
-    opacity: 0;
-    transform: translateY(20px);
-    animation: fadeIn 0.7s ease forwards;
+/* Only transform and opacity move, so everything runs on the compositor. */
+@keyframes rise {
+    from { opacity: 0; transform: translateY(20px); }
+}
+/* Name and photo are painted from the first frame; hiding them would delay the largest paint */
+@keyframes settle {
+    from { transform: translateY(14px) scale(0.97); }
+}
+@keyframes grow-x {
+    from { transform: scaleX(0); }
+}
+@keyframes grow-y {
+    from { transform: scaleY(0); }
+}
+@keyframes pop {
+    from { transform: scale(0); }
+    60%  { transform: scale(1.3); }
 }
 
-.delay-1 { animation-delay: 0.12s; }
-.delay-2 { animation-delay: 0.24s; }
-.delay-3 { animation-delay: 0.36s; }
-.delay-4 { animation-delay: 0.48s; }
-.delay-5 { animation-delay: 0.60s; }
+.animate-in {
+    animation: rise 0.7s var(--ease-out) both;
+}
+.hero-photo-outer.animate-in,
+.hero-title.animate-in {
+    animation: settle 0.8s var(--ease-out) both;
+}
 
-/* fadeIn keyframes defined above (contact form section) */
+.delay-1 { animation-delay: 0s; }
+.delay-2 { animation-delay: 0.08s; }
+.delay-3 { animation-delay: 0.14s; }
+.delay-4 { animation-delay: 0.2s; }
+.delay-5 { animation-delay: 0.28s; }
 
+/* Hidden until script.js adds .visible. The reveal is an animation, not a transition, so a
+   card's own hover transition and lift still work afterwards. */
 html.js .fade-up {
     opacity: 0;
-    transform: translateY(24px);
-    transition: opacity 0.5s ease, transform 0.5s ease;
 }
-
 html.js .fade-up.visible {
     opacity: 1;
-    transform: translateY(0);
+    animation: rise 0.65s var(--ease-out) var(--reveal-delay, 0s) backwards;
+}
+html.js .section-title.visible::after {
+    animation: grow-x 0.6s var(--ease-out) 0.2s backwards;
+}
+html.js .timeline-item.visible .timeline-marker {
+    animation: pop 0.5s ease-out 0.15s backwards;
+}
+.app-tile-icon,
+.skill-card-icon {
+    transition: transform 0.35s var(--ease-out);
+}
+.app-tile:hover .app-tile-icon,
+.app-tile:focus-visible .app-tile-icon,
+.skill-card:hover .skill-card-icon {
+    transform: scale(1.1) rotate(-4deg);
+}
+
+/* Scroll-linked, no JavaScript: reading progress under the nav, and the career line filling in.
+   Browsers without scroll timelines keep the plain page. */
+@supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+        .nav::after {
+            content: '';
+            position: absolute;
+            inset: auto 0 -1px;
+            height: 2px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-2));
+            transform-origin: 0 50%;
+            animation: grow-x linear both;
+            animation-timeline: scroll(root);
+        }
+        .timeline {
+            view-timeline: --career block;
+            view-timeline-inset: 65% 35%;
+        }
+        .timeline::after {
+            content: '';
+            position: absolute;
+            left: 6px;
+            top: 8px;
+            bottom: 8px;
+            width: 2px;
+            background: linear-gradient(var(--accent), var(--accent-2));
+            transform-origin: 50% 0;
+            animation: grow-y linear both;
+            animation-timeline: --career;
+        }
+    }
+}
+
+/* Theme change: the new theme spreads out from the toggle (script.js sets the origin) */
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1648,7 +1687,6 @@ html.js .fade-up.visible {
 
     html.js .fade-up {
         opacity: 1;
-        transform: none;
     }
 }
 
@@ -1658,8 +1696,6 @@ html.js .fade-up.visible {
     position: fixed;
     inset: 0;
     background: rgba(0, 0, 0, 0.35);
-    backdrop-filter: blur(2px);
-    -webkit-backdrop-filter: blur(2px);
     z-index: 999;
     opacity: 0;
     pointer-events: none;
@@ -1680,7 +1716,9 @@ html.js .fade-up.visible {
     .nav-links {
         position: fixed;
         top: 0;
-        right: -100%;
+        right: 0;
+        transform: translateX(100%);
+        visibility: hidden;
         width: min(280px, 80vw);
         height: 100dvh;
         flex-direction: column;
@@ -1688,14 +1726,18 @@ html.js .fade-up.visible {
         border-left: 1px solid var(--border);
         padding: calc(var(--nav-height) + 16px) 20px 32px;
         gap: 2px;
-        transition: right 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        transition: transform 0.35s var(--ease-out), visibility 0s 0.35s;
         box-shadow: -12px 0 40px rgba(0,0,0,0.12);
         z-index: 1000;
         overflow-y: auto;
         overscroll-behavior: contain;
     }
 
-    .nav-links.open { right: 0; }
+    .nav-links.open {
+        transform: none;
+        visibility: visible;
+        transition: transform 0.35s var(--ease-out), visibility 0s;
+    }
 
     .nav-links a {
         font-size: 1rem;
@@ -1727,7 +1769,7 @@ html.js .fade-up.visible {
         height: 12px;
     }
 
-    .timeline::before { left: 5px; }
+    .timeline::before, .timeline::after { left: 5px; }
 
     .timeline-header {
         flex-direction: column;
@@ -1758,7 +1800,7 @@ html.js .fade-up.visible {
     .contact-grid { grid-template-columns: 1fr; }
     .timeline { padding-left: 18px; }
     .timeline-marker { left: -18px; }
-    .timeline::before { left: 3px; }
+    .timeline::before, .timeline::after { left: 3px; }
     .timeline-content { padding: 16px 14px; }
     .section { padding: 32px 0; }
     .section-title { font-size: 1.35rem; margin-bottom: 32px; }
@@ -1807,6 +1849,7 @@ html.js .fade-up.visible {
 }
 .page-toc.open .toc-panel {
     display: block;
+    animation: rise 0.3s var(--ease-out);
 }
 .toc-title {
     font-size: 0.72rem;
@@ -2248,6 +2291,7 @@ html.js .fade-up.visible {
         border: 1px solid #ddd;
         break-inside: avoid;
     }
+    html.js .fade-up { opacity: 1; animation: none; }
     body { font-size: 12pt; line-height: 1.5; color: #000; background: #fff; }
     a { color: #000; text-decoration: underline; }
     .container { max-width: 100%; }

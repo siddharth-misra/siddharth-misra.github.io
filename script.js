@@ -35,7 +35,6 @@ const nav = document.getElementById('nav');
 const navToggle = document.getElementById('navToggle');
 const navLinks = document.getElementById('navLinks');
 const navBackdrop = document.getElementById('navBackdrop');
-const sections = document.querySelectorAll('section[id]');
 const fadeElements = document.querySelectorAll('.fade-up');
 const counters = document.querySelectorAll('.stat-number');
 const statsSection = document.querySelector('.hero-stats');
@@ -78,11 +77,28 @@ function setTheme(dark, persist = true) {
 setTheme(savedTheme === 'dark', false);
 
 if (themeToggle) {
-    themeToggle.addEventListener('click', () => {
+    themeToggle.addEventListener('click', async () => {
         const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
-        const nextDark = !isDark;
-        savedTheme = nextDark ? 'dark' : 'light';
-        setTheme(nextDark);
+
+        if (!document.startViewTransition || prefersReducedMotion.matches) {
+            setTheme(!isDark);
+            return;
+        }
+
+        const { left, top, width, height } = themeToggle.getBoundingClientRect();
+        const x = left + width / 2;
+        const y = top + height / 2;
+        const radius = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+
+        try {
+            await document.startViewTransition(() => setTheme(!isDark)).ready;
+            document.documentElement.animate(
+                { clipPath: [`circle(0 at ${x}px ${y}px)`, `circle(${radius}px at ${x}px ${y}px)`] },
+                { duration: 500, easing: 'ease-in-out', pseudoElement: '::view-transition-new(root)' }
+            );
+        } catch {
+            // Transition skipped (hidden tab, quick second click): the theme has still changed.
+        }
     });
 }
 
@@ -111,34 +127,6 @@ function setMenuOpen(open, returnFocus = false) {
     }
 }
 
-function updateNavScrollState() {
-    if (!nav) {
-        return;
-    }
-
-    nav.classList.toggle('scrolled', globalThis.scrollY > 50);
-}
-
-let navTicking = false;
-
-function onScroll() {
-    if (navTicking) {
-        return;
-    }
-
-    navTicking = true;
-    requestAnimationFrame(() => {
-        updateNavScrollState();
-        updateActiveNav();
-        navTicking = false;
-    });
-}
-
-if (nav) {
-    globalThis.addEventListener('scroll', onScroll, { passive: true });
-    updateNavScrollState();
-}
-
 if (navToggle && navLinks) {
     navToggle.addEventListener('click', () => {
         const isOpen = navLinks.classList.contains('open');
@@ -162,29 +150,6 @@ if (navToggle && navLinks) {
     });
 }
 
-function updateActiveNav() {
-    if (!navLinks) {
-        return;
-    }
-
-    const scrollY = globalThis.scrollY + 100;
-
-    sections.forEach((section) => {
-        const top = section.offsetTop;
-        const height = section.offsetHeight;
-        const id = section.getAttribute('id');
-        const link = navLinks?.querySelector(`a[href="#${id}"]`);
-
-        if (!link) {
-            return;
-        }
-
-        link.classList.toggle('active', scrollY >= top && scrollY < top + height);
-    });
-}
-
-updateActiveNav();
-
 function revealAllFadeElements() {
     fadeElements.forEach((element) => element.classList.add('visible'));
 }
@@ -192,11 +157,11 @@ function revealAllFadeElements() {
 if ('IntersectionObserver' in globalThis) {
     const revealObserver = new IntersectionObserver(
         (entries) => {
-            entries.forEach((entry) => {
-                if (entry.isIntersecting) {
-                    entry.target.classList.add('visible');
-                    revealObserver.unobserve(entry.target);
-                }
+            // Cards that arrive together follow each other in instead of moving as one block.
+            entries.filter((entry) => entry.isIntersecting).forEach((entry, index) => {
+                entry.target.style.setProperty('--reveal-delay', `${Math.min(index * 60, 360)}ms`);
+                entry.target.classList.add('visible');
+                revealObserver.unobserve(entry.target);
             });
         },
         { threshold: 0.1, rootMargin: '0px 0px -40px 0px' }
@@ -217,7 +182,7 @@ function animateCounters() {
         }
 
         counter.textContent = '0';
-        const duration = 1500;
+        const duration = 1100;
         const start = performance.now();
 
         function update(now) {
@@ -429,31 +394,48 @@ if (tocToggle) {
     });
 }
 
-function updateTocActive() {
-    if (tocTargets.length === 0) {
-        return;
-    }
-    const line = globalThis.scrollY + 140;
-    let current = tocTargets[0];
-    tocTargets.forEach((entry) => {
-        if (entry.target.getBoundingClientRect().top + globalThis.scrollY <= line) {
-            current = entry;
-        }
+// ===== Scroll state: nav border, current nav link, current contents entry =====
+// One handler: every position is read first, then only what changed is written, so scrolling never
+// forces an extra layout.
+const navTargets = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'))
+    .map((link) => ({ link, target: document.getElementById(link.getAttribute('href').slice(1)) }))
+    .filter((entry) => entry.target);
+let activeNavLink = null;
+let activeTocLink = null;
+
+function updateScrollState() {
+    const scrolled = globalThis.scrollY > 50;
+    const navEntry = navTargets.find(({ target }) => {
+        const { top, bottom } = target.getBoundingClientRect();
+        return top <= 100 && bottom > 100;
     });
-    tocLinks.forEach((link) => link.classList.remove('active', 'active-parent'));
-    current.link.classList.add('active');
-    const parentItem = current.link.closest('ol')?.closest('li');
-    parentItem?.querySelector(':scope > a')?.classList.add('active-parent');
+    const tocEntry = tocTargets.findLast(({ target }) => target.getBoundingClientRect().top <= 140) ?? tocTargets[0];
+
+    nav?.classList.toggle('scrolled', scrolled);
+
+    if (navEntry?.link !== activeNavLink) {
+        activeNavLink?.classList.remove('active');
+        activeNavLink = navEntry?.link;
+        activeNavLink?.classList.add('active');
+    }
+
+    if (tocEntry && tocEntry.link !== activeTocLink) {
+        tocLinks.forEach((link) => link.classList.remove('active', 'active-parent'));
+        activeTocLink = tocEntry.link;
+        activeTocLink.classList.add('active');
+        activeTocLink.closest('ol')?.closest('li')?.querySelector(':scope > a')?.classList.add('active-parent');
+    }
 }
 
-let tocTicking = false;
+let scrollTicking = false;
 globalThis.addEventListener('scroll', () => {
-    if (!tocTicking) {
-        tocTicking = true;
-        requestAnimationFrame(() => {
-            updateTocActive();
-            tocTicking = false;
-        });
+    if (scrollTicking) {
+        return;
     }
+    scrollTicking = true;
+    requestAnimationFrame(() => {
+        updateScrollState();
+        scrollTicking = false;
+    });
 }, { passive: true });
-updateTocActive();
+updateScrollState();
