@@ -27,6 +27,7 @@ Siddharth Misra is an Engineering Manager at Rahi Platform Technologies (since N
 - [Smart Notepad](https://perfyo.com/apps/smart-notepad/): Native Mac editor with highlighting for ~40 languages, autosave and opt-in AI.
 - [SemaType](https://perfyo.com/apps/sematype/): Hold a key and speak Hindi, English or Hinglish: on-device dictation into any Mac app.
 - [Jarvis](https://perfyo.com/apps/jarvis/): Menu-bar voice assistant: say “Jarvis” and talk with a Perfyo AI agent.
+- [jobYab](https://perfyo.com/apps/jobyab/): Finds recent jobs, compares each with your resume and fills in the forms for you to approve.
 
 ## Optional
 

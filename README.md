@@ -298,7 +298,7 @@ Single-page portfolio built with vanilla HTML, CSS, and JavaScript. No framework
 1. **Hero** — Name, title, current org (Rahi Platform Technologies), tagline, certifications with Credly links, location badge, CTA buttons (Experience, Contact, Tutorials, Perfyo projects at perfyo.com), and key stats
 2. **Skills** — One grid of skill cards, each a competency (icon, title, one-line description) with its tools as tags: AI & Agentic Engineering (full width, accent colour) first, then Architecture, Development, Cloud, Data, DevOps & Quality, Lending & Fintech Integrations, and Engineering Leadership (full width)
 3. **Experience** — Professional timeline with project labels, tech stacks, module grids, and bullet achievements
-4. **Personal Projects** — Perfyo intro card with a link to perfyo.com, two live-platform cards (screenshot, Live badge, features, stack) and eight desktop-app tiles linking to their perfyo.com pages
+4. **Personal Projects** — Perfyo intro card with a link to perfyo.com, two live-platform cards (screenshot, Live badge, features, stack) and nine desktop-app tiles linking to their perfyo.com pages
 5. **Certifications** — AWS and SAFe (Credly links)
 6. **Education** — Degree cards for B.Tech and Intermediate
 7. **Awards & Recognition** — Award cards with icons

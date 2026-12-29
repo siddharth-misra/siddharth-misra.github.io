@@ -202,7 +202,7 @@ Automated testing framework supporting concurrent testing alongside active devel
 ### Perfyo - AI Products Portfolio (Side Project)
 **Website:** <https://perfyo.com>
 
-Personal product portfolio, designed, built, and shipped solo: two live AI web platforms plus eight desktop apps for AI-assisted software delivery and developer productivity.
+Personal product portfolio, designed, built, and shipped solo: two live AI web platforms plus nine desktop apps for AI-assisted software delivery and developer productivity.
 
 **Live Web Platforms**
 
@@ -221,6 +221,7 @@ Personal product portfolio, designed, built, and shipped solo: two live AI web p
 - **Smart Notepad:** native Mac text editor with syntax highlighting for about 40 languages, continuous autosave, and opt-in AI (SwiftUI, AppKit)
 - **SemaType:** hold-to-talk dictation that types Hindi, English, and mixed Hinglish into any Mac app, with speech recognized on the device by Whisper and optional voice matching to skip other speakers (SwiftUI, whisper.cpp, sherpa-onnx)
 - **Jarvis:** menu-bar voice assistant that holds spoken conversations with a Perfyo AI agent (SwiftUI)
+- **jobYab:** finds recent jobs, scores each against a resume with Claude, tailors resume versions, and fills in application forms for approval before submitting (Tauri, Rust, React, Playwright)
 
 ---
 
