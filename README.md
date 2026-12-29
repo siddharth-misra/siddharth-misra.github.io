@@ -278,7 +278,7 @@ Single-page portfolio built with vanilla HTML, CSS, and JavaScript. No framework
 | `script.js` | Years of experience and the current role's duration computed from dates (`CAREER_START`, `data-since`), scroll animations, mobile nav, theme toggle, contact form |
 | `resume.md` | Master resume: all profiles (Engineering Manager, AI Cloud Architect, Solution Architect, Principal Engineer profiles) merged into one source, plus the Perfyo portfolio (perfyo.com) as a personal project |
 | `logos/` | Employer logos on the experience cards (Rahi and ZS from their own sites, Bajaj Finserv, Infosys and TCS from Wikimedia Commons, ClerisyHub from the clerisyhub repo), shown on a white tile so they read in dark mode |
-| `projects/` | Perfyo icons and the Perfyo AI / TrainX screenshots (copied from `perfyo-website/assets`; re-copy when they change there) |
+| `projects/` | Perfyo icons (copied from `perfyo-website/assets`) and `shot-<app>.webp` screenshots (cropped from there); redo them when they change there |
 | `hero-220.webp`, `hero-440.webp` | Square hero photo at 1x and 2x, cut from `Siddharth-Misra.png` (`cwebp -q 80 -crop 0 18 480 480 -resize 440 440`); regenerate both when the photo changes |
 | `Siddharth-Misra.png` | Profile photo (PNG): fallback and social-share image |
 | `Siddharth-Misra.webp` | Full-size WebP photo (unused by the page now) |
@@ -298,7 +298,7 @@ Single-page portfolio built with vanilla HTML, CSS, and JavaScript. No framework
 1. **Hero** — Name, title, current org (Rahi Platform Technologies), tagline, certifications with Credly links, location badge, CTA buttons (Experience, Contact, Tutorials, Perfyo projects at perfyo.com), and key stats
 2. **Skills** — One grid of skill cards, each a competency (icon, title, one-line description) with its tools as tags: AI & Agentic Engineering (full width, accent colour) first, then Architecture, Development, Cloud, Data, DevOps & Quality, Lending & Fintech Integrations, and Engineering Leadership (full width)
 3. **Experience** — Professional timeline with project labels, tech stacks, module grids, and bullet achievements
-4. **Personal Projects** — Perfyo intro card with a link to perfyo.com, two live-platform cards (screenshot, Live badge, features, stack) and nine desktop-app tiles linking to their perfyo.com pages
+4. **Personal Projects** — Perfyo intro card with a link to perfyo.com, two live-platform cards (features, stack) and nine desktop-app cards, all linking to their perfyo.com pages. Each shows a screenshot (`projects/shot-<app>.webp`, cropped from `perfyo-website/assets/shots/`) on the product's own colour (`--tint`, the same as on perfyo.com); phones hide the app screenshots
 5. **Certifications** — AWS and SAFe (Credly links)
 6. **Education** — Degree cards for B.Tech and Intermediate
 7. **Awards & Recognition** — Award cards with icons
